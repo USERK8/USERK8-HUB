@@ -1,178 +1,126 @@
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,700;1,400&display=swap');
 
 html[data-theme="k8"] {
-  --paper: #cfc8b4;
-  --sheet: #ddd7c5;
-  --ink: #26241e;
-  --faded: #5c574a;
-  --blue: #34525c;
-  --red: #843a2c;
-  --bg-void: var(--paper);
-  --bg-deep: var(--paper);
-  --cyan: var(--blue);
-  --cyan-rgb: 52, 82, 92;
-  --ice: var(--ink);
-  --ice-rgb: 38, 36, 30;
-  --amber: var(--red);
-  --amber-rgb: 132, 58, 44;
-  --text-primary: var(--ink);
-  --text-secondary: var(--ink);
-  --text-muted: var(--faded);
-  --font-display: 'Old Standard TT', Georgia, serif;
-  --font-body: 'Courier Prime', 'Courier New', monospace;
-  --font-mono: 'Courier Prime', 'Courier New', monospace;
-  color-scheme: light;
-  background: var(--paper);
+  --night: #000000; --cream: #f5f7ff; --faded: #8a90a6; --mustard: #8be0c9; --rust: #7b6cff;
+  --stripes: linear-gradient(var(--mustard) 0 33%, #4da3ff 33% 66%, var(--rust) 66%);
+  --bg-void: var(--night); --bg-deep: var(--night);
+  --cyan: var(--mustard); --cyan-rgb: 139, 224, 201;
+  --ice: var(--cream); --ice-rgb: 245, 247, 255;
+  --amber: var(--rust); --amber-rgb: 123, 108, 255;
+  --text-primary: var(--cream); --text-secondary: var(--cream); --text-muted: var(--faded);
+  --font-display: 'Alfa Slab One', Rockwell, serif;
+  --font-body: 'Libre Franklin', 'Franklin Gothic Medium', sans-serif;
+  --font-mono: var(--font-body);
+  color-scheme: dark;
+  background: var(--night);
 }
+html[data-theme="k8"] body { background: transparent !important; color: var(--cream); counter-reset: track; }
+html[data-theme="k8"] body::after { display: none; }
 
-html[data-theme="k8"] body { background: var(--paper) !important; color: var(--ink); }
-
-html[data-theme="k8"] *,
-html[data-theme="k8"] *::before,
-html[data-theme="k8"] *::after {
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  animation-duration: 0.01s !important;
-  animation-delay: 0s !important;
-  animation-iteration-count: 1 !important;
+html[data-theme="k8"] *, html[data-theme="k8"] *::before, html[data-theme="k8"] *::after {
+  border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
+html[data-theme="k8"] body * { font-family: var(--font-body) !important; letter-spacing: 0 !important; animation: none !important; }
+html[data-theme="k8"] body :where(h1, h2, h3, h4, p, span, div, strong, li, label) { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+html[data-theme="k8"] body :is(.headline, .headline *, .card-text) { opacity: 1; }
+html[data-theme="k8"] body :is(.headline, .glass-card) { opacity: 1 !important; transform: none !important; }
+html[data-theme="k8"] body .orbital-section { opacity: 1 !important; transform: none !important; }
 
-html[data-theme="k8"] body * { font-family: var(--font-body) !important; letter-spacing: 0 !important; }
-
-html[data-theme="k8"] body :where(h1, h2, h3, h4, p, span, div, strong, li, label, a) {
-  color: inherit !important;
-  -webkit-text-fill-color: currentColor !important;
+html[data-theme="k8"] body :is(h1, h2, h3, h1 *, h2 *, h3 *, .logo-text, .card-name, .member-name, .telemetry-val, .tabs-count-big, .mini-mod-name, .live-card-title *, .orbital-brand span) {
+  font-family: var(--font-display) !important; font-weight: 400 !important; background: none !important;
 }
+html[data-theme="k8"] body :is(h1, .page-title) { font-size: clamp(2.8rem, 8vw, 6.5rem) !important; line-height: 1 !important; color: var(--mustard) !important; text-align: left; }
+html[data-theme="k8"] body h2 { font-size: 2.2rem; color: var(--mustard) !important; border-bottom: 10px solid var(--rust); padding-bottom: 6px; }
+html[data-theme="k8"] body a { color: var(--mustard); }
 
-html[data-theme="k8"] body :is(h1, h2, h3, h1 *, h2 *, h3 *, .logo-text, .project-title *, .card-name, .member-name, .telemetry-val, .tabs-count-big, .mini-mod-name, .live-card-title *) {
-  font-family: var(--font-display) !important;
-  background: none !important;
+html[data-theme="k8"] body :is(#galaxy, #commsCanvas, #dots, #spaceCanvas, #blackRainCanvas, .astro, .rcs-puff, .ring, .vignette-layer, .logo-hex-ring, .logo-counter-ring, .orbital-brand-beacon, .sfx-bars, .member-beacon, .link-idx, #orbitalScrollProgress, .hero-coords, .scroll-cue, .exhaust-particle, .term-dots, .section-eyebrow, .page-eyebrow, .about-eyebrow) { display: none !important; }
+
+/* no cards: everything is a ruled row on the sleeve */
+html[data-theme="k8"] body :is(.glass-card, .glass-section, .spatial-panel, .terminal-panel, .live-showcase, .deathray-card, .project-card, .team-member, .project-tile, .mini-mod-card, .contact-item, .telemetry-strip, .rig-spec-row) {
+  background: transparent !important; border: 0 !important; border-top: 2px solid var(--faded) !important;
+  padding-left: 0 !important; padding-right: 0 !important; transform: none !important;
 }
-
-html[data-theme="k8"] body a { color: var(--blue) !important; text-decoration: underline; }
-
-html[data-theme="k8"] body :is(#galaxy, #commsCanvas, #dots, #spaceCanvas, #blackRainCanvas, .astro, .rcs-puff, .ring, .vignette-layer, .logo-hex-ring, .logo-counter-ring, .orbital-brand-beacon, .sfx-bars, .member-beacon, #orbitalScrollProgress) {
-  display: none !important;
+html[data-theme="k8"] body :is(.origin-grid, .about-bento, .rig-showcase, .projects-grid, .team-grid, .ecosystem-strip, .dr-media-grid) {
+  display: flex !important; flex-direction: column; align-items: stretch; gap: 26px !important;
 }
+html[data-theme="k8"] body .project-card { min-height: 0; counter-increment: track; }
+html[data-theme="k8"] body .card-num { display: none; }
+html[data-theme="k8"] body .project-card::before { content: counter(track); display: block; font: 3rem/1 'Alfa Slab One', serif; color: var(--rust); }
 
-html[data-theme="k8"] body::after { opacity: 0.16; mix-blend-mode: multiply; }
-
-html[data-theme="k8"] body :is(.glass-card, .glass-section, .spatial-panel, .terminal-panel, .live-showcase, .deathray-card, .project-card, .team-member, .project-tile, .mini-mod-card, .contact-item, .telemetry-strip, .cmd-dialog, .orbital-mobile-drawer, .rig-spec-row, .neural-viz-box, #orbitalToast) {
-  background: var(--sheet) !important;
-  border: 1.5px solid var(--ink) !important;
+html[data-theme="k8"] body :is(button, .btn-primary, .btn-glass, .btn-warp, .try-link, .term-chip, .card-chip) {
+  background: transparent !important; border: 2px solid var(--cream) !important; color: var(--cream) !important; text-decoration: none;
 }
+html[data-theme="k8"] body :is(button, .btn-primary, .btn-glass, .btn-warp, .try-link):hover,
+html[data-theme="k8"] body .filter-btn.active { background: var(--mustard) !important; color: var(--night) !important; }
+html[data-theme="k8"] body :is(input, .cmd-item.selected) { color: var(--cream) !important; background: #0b0b14 !important; }
+html[data-theme="k8"] body :is(.cmd-dialog, .orbital-mobile-drawer, #orbitalToast, #rendersWidget, #scrollBox) { background: #0b0b14 !important; border: 2px solid var(--mustard) !important; }
 
-html[data-theme="k8"] body :is(.glass-card, .glass-section, .spatial-panel, .terminal-panel, .live-showcase, .deathray-card, .project-card, .cmd-dialog) {
-  box-shadow: 5px 5px 0 rgba(38, 36, 30, 0.35) !important;
+/* home: left-aligned sleeve with a record */
+html[data-theme="k8"] body header.hero-stage { min-height: auto; align-items: flex-start !important; text-align: left !important; padding: 70px 6vw 60px; border-bottom: 36px solid transparent; border-image: var(--stripes) 1; }
+html[data-theme="k8"] body .hero-stage :is(p, .btn-container) { margin-left: 0 !important; margin-right: 0 !important; justify-content: flex-start; text-align: left; }
+html[data-theme="k8"] body .logo {
+  width: 260px; height: 260px; margin: 0 0 34px; display: grid; place-items: center; border-radius: 50% !important; transform: none;
+  background: repeating-radial-gradient(circle, #050403 0 3px, #1a1a2a 4px 5px) !important; transition: rotate 1.2s;
 }
-
-html[data-theme="k8"] body .orbital-nav {
-  top: 0;
-  width: 100%;
-  background: var(--sheet);
-  border: 0;
-  border-bottom: 4px double var(--ink);
-}
-
-html[data-theme="k8"] body :is(button, .btn-primary, .btn-glass, .try-link, .orbital-pill-btn, .term-chip, .card-chip) {
-  background: var(--paper) !important;
-  border: 1.5px solid var(--ink) !important;
-  color: var(--ink) !important;
-  -webkit-text-fill-color: currentColor;
-  text-decoration: none;
-}
-
-html[data-theme="k8"] body :is(button, .btn-primary, .btn-glass, .try-link):hover,
-html[data-theme="k8"] body :is(.orbital-link.active, .filter-btn.active) {
-  background: var(--ink) !important;
-  color: var(--sheet) !important;
-  -webkit-text-fill-color: currentColor;
-}
-
-html[data-theme="k8"] body :is(input, .cmd-item.selected) { color: var(--ink) !important; background: var(--paper) !important; }
-
-html[data-theme="k8"] body :is(.page-eyebrow, .about-eyebrow, .section-eyebrow, .card-label, .section-label) {
-  color: var(--red) !important;
-  text-transform: lowercase;
-}
-
-html[data-theme="k8"] body :is(img, video, #neuralCanvas) { filter: sepia(0.45) saturate(0.6) contrast(0.92); }
-
-html[data-theme="k8"] body #rendersModal { background: #1d1b16; color: #ddd7c5 !important; }
-
-html[data-theme="k8"] body header.hero-stage {
-  min-height: auto;
-  padding-top: 100px;
-  border-bottom: 4px double var(--ink);
-}
-
-html[data-theme="k8"] body .logo { width: auto; height: auto; margin-bottom: 22px; }
-
-html[data-theme="k8"] body .logo-inner-circle {
-  position: static;
-  width: auto;
-  height: auto;
-  padding: 10px 22px;
-  background: transparent !important;
-  border: 3px double var(--red) !important;
-  color: var(--red);
-  transform: rotate(-2deg);
-}
-
-html[data-theme="k8"] body .logo-text { color: var(--red) !important; font-size: 1.5rem; }
+html[data-theme="k8"] body .logo:hover { rotate: 200deg; }
+html[data-theme="k8"] body .logo-inner-circle { position: static; width: 110px; height: 110px; display: grid; place-items: center; border: 0 !important; border-radius: 50% !important; background: var(--rust) !important; }
+html[data-theme="k8"] body .logo-text { font-size: 1rem; color: var(--cream) !important; }
 html[data-theme="k8"] body .logo-subtext { display: none; }
 
-html[data-theme="k8"] body header.hero-stage h1 {
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(2.2rem, 6vw, 4.2rem);
-  line-height: 1.1;
-  max-width: 16ch;
+/* navigation: a record spine down the side */
+html[data-theme="k8"] body .orbital-nav { top: 0; left: 0; transform: none; width: 100%; background: #000000; border: 0; border-bottom: 8px solid var(--rust); }
+html[data-theme="k8"] body .orbital-brand { color: var(--mustard); text-decoration: none; }
+html[data-theme="k8"] body .orbital-link { color: var(--cream); text-decoration: none; background: transparent; }
+html[data-theme="k8"] body .orbital-link.active { color: var(--mustard); text-decoration: underline 4px; }
+@media (min-width: 861px) {
+  html[data-theme="k8"] body { padding-left: 210px; }
+  html[data-theme="k8"] body .orbital-nav { width: 210px; height: 100%; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 36px; padding: 30px 22px; border: 0; border-right: 18px solid transparent; border-image: linear-gradient(90deg, var(--mustard) 33%, #4da3ff 33% 66%, var(--rust) 66%) 1; }
+  html[data-theme="k8"] body .orbital-brand { font-size: 1.2rem; flex-direction: column; align-items: flex-start; }
+  html[data-theme="k8"] body .orbital-links { flex-direction: column; align-items: flex-start; }
+  html[data-theme="k8"] body .orbital-link { font-size: 1.3rem; padding: 6px 0; }
+  html[data-theme="k8"] body .orbital-actions { flex-direction: column; align-items: flex-start; margin-top: auto; }
 }
 
-html[data-theme="k8"] body .telemetry-strip { gap: 0; }
-html[data-theme="k8"] body .telemetry-cell { border: 0 !important; border-right: 1px solid var(--ink) !important; background: transparent !important; }
-html[data-theme="k8"] body .telemetry-cell:last-child { border-right: 0 !important; }
-
-html[data-theme="k8"] body .section-heading { border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
-
-html[data-theme="k8"] body .term-titlebar { background: var(--ink) !important; color: var(--sheet) !important; }
-html[data-theme="k8"] body .term-dots { display: none; }
-
-html[data-theme="k8"] body :is(.status-tag, .live-spec, .spec-item, .dr-classified-tag, .dr-frame-caption) {
-  background: var(--paper) !important;
-  border: 1px solid var(--ink) !important;
+/* k8 only: planet cards */
+html[data-theme="k8"][data-theme] body :is(.project-card, .glass-card, .team-member, .project-tile, .mini-mod-card, .contact-item) {
+  position: relative; overflow: hidden; opacity: 1 !important; translate: 0 0;
+  background: #07070f !important; border: 2px solid var(--p, #8be0c9) !important;
+  border-radius: 48px 14px 48px 14px !important; padding: 26px !important; transition: translate .2s, border-radius .2s;
 }
-
-html[data-theme="k8"] body .live-dot { background: var(--red) !important; }
-
-html[data-theme="k8"] body .dr-render-overlay { background: none !important; }
-html[data-theme="k8"] body :is(.title-ray, .title-ray *, .dr-classified-tag) { color: var(--red) !important; }
-html[data-theme="k8"] body [class^="float-"] { animation: none !important; }
-html[data-theme="k8"] body .integrity-bar-wrap { background: var(--paper) !important; border: 1px solid var(--ink) !important; }
-html[data-theme="k8"] body .integrity-bar-fill { background: var(--red) !important; }
-
-html[data-theme="k8"] body :is(#rendersWidget, #scrollBox) {
-  background: var(--sheet) !important;
-  border: 1.5px solid var(--ink) !important;
-  box-shadow: 4px 4px 0 rgba(38, 36, 30, 0.35) !important;
+html[data-theme="k8"][data-theme] body :is(.project-card, .project-tile, .mini-mod-card, .team-member):nth-of-type(4n+2) { --p: #ff6a3d; }
+html[data-theme="k8"][data-theme] body :is(.project-card, .project-tile, .mini-mod-card, .team-member):nth-of-type(4n+3) { --p: #f4c95d; }
+html[data-theme="k8"][data-theme] body :is(.project-card, .project-tile, .mini-mod-card, .team-member):nth-of-type(4n+4) { --p: #4da3ff; }
+html[data-theme="k8"][data-theme] body :is(.project-card, .project-tile, .mini-mod-card, .team-member):hover { translate: 0 -8px; border-radius: 14px 48px 14px 48px !important; }
+html[data-theme="k8"][data-theme] body .project-card.hidden-card { display: none; }
+html[data-theme="k8"][data-theme] body .project-card::before { display: none; }
+/* a planet with its ring, peeking from the corner */
+html[data-theme="k8"][data-theme] body :is(.project-card, .project-tile, .mini-mod-card, .team-member)::after {
+  content: ''; position: absolute; inset: -34px -34px auto auto; width: 92px; height: 92px; opacity: .9; pointer-events: none;
+  border-radius: 50% !important; background: radial-gradient(circle at 30% 70%, #fff, var(--p, #8be0c9) 30%, #000 75%);
+  outline: 2px solid var(--p, #8be0c9); outline-offset: 12px; transition: scale .25s;
 }
+html[data-theme="k8"][data-theme] body :is(.project-card, .project-tile, .mini-mod-card, .team-member):hover::after { scale: 1.35; }
 
-html[data-theme="k8"] body #rendersWidget .stack-img { border: 4px solid var(--sheet) !important; outline: 1px solid var(--ink); }
-html[data-theme="k8"] body .exhaust-particle { display: none; }
+/* k8 only: show fade-in blocks (animations are off, so they stayed invisible) */
+html[data-theme="k8"][data-theme] body :is(.page-title, .page-sub, .page-eyebrow, .hub-header, .hub-toolbar, .glass-section) { opacity: 1 !important; transform: none !important; }
 
-@media (min-width: 1200px) {
-  html[data-theme="k8"] body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 34px;
-    border-left: 3px double rgba(132, 58, 44, 0.55);
-    pointer-events: none;
-    z-index: 5;
-  }
+/* tinted glass behind text: a flat see-through tint, no blur */
+html[data-theme="k8"][data-theme] body :is(.page-title, .headline, .hub-header, .glass-section, .glass-card, .spatial-panel, .terminal-panel, .live-showcase, .deathray-card, .telemetry-strip, .hero-stage p, .orbital-footer) {
+  background: rgba(14, 22, 52, .82) !important; border: 1px solid #3b4675 !important; padding: 22px !important;
+}
+html[data-theme="k8"][data-theme] body :is(.project-card, .team-member, .project-tile, .mini-mod-card, .contact-item) { background: rgba(14, 22, 52, .9) !important; }
+html[data-theme="k8"][data-theme] body .hub-header .page-title { background: none !important; border: 0 !important; padding: 0 !important; }
+
+/* k8 only: new placement */
+html[data-theme="k8"][data-theme] body :is(.page-title, .headline, .hub-header) { width: fit-content; max-width: 100%; margin-inline: auto !important; text-align: center !important; margin-bottom: 30px !important; }
+@media (min-width: 861px) {
+  html[data-theme="k8"][data-theme] body .projects-grid { display: grid !important; grid-template-columns: repeat(6, 1fr); }
+  html[data-theme="k8"][data-theme] body .project-card { grid-column: span 2; }
+  html[data-theme="k8"][data-theme] body .project-card:is(.featured, :nth-child(n+6)) { grid-column: span 3; }
+  html[data-theme="k8"][data-theme] body .team-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); padding-bottom: 40px; }
+  html[data-theme="k8"][data-theme] body .team-member:nth-child(2) { margin-top: 40px; margin-bottom: -40px; }
+  html[data-theme="k8"][data-theme] body .about-bento { display: grid !important; grid-template-columns: .8fr 1.2fr; }
+  html[data-theme="k8"][data-theme] body .tabs-widget { order: -1; }
+  html[data-theme="k8"][data-theme] body .rig-showcase > :first-child { order: 2; }
 }

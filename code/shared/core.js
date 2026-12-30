@@ -301,6 +301,7 @@
       location.hash = target.hash.slice(1);
       return;
     }
+    if (window.UK8Go && window.UK8Go(target.href)) return;
     location.href = target.href;
   }
 
@@ -551,7 +552,9 @@
 (function () {
   const me = document.currentScript;
   if (!me) return;
-  const s = document.createElement('script');
-  s.src = new URL('music.js', me.src).href;
-  document.body.appendChild(s);
+  (window.name === 'uk8frame' ? ['night.js'] : ['music.js', 'night.js']).forEach(file => {
+    const s = document.createElement('script');
+    s.src = new URL(file, me.src).href;
+    document.body.appendChild(s);
+  });
 })();
