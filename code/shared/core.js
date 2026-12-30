@@ -41,6 +41,20 @@
       const ac = ensureCtx();
       if (!ac) return;
       const now = ac.currentTime;
+      if (isK8) {
+        const len = Math.floor(ac.sampleRate * 0.03);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+        const src = ac.createBufferSource();
+        const g = ac.createGain();
+        g.gain.value = 0.12;
+        src.buffer = buf;
+        src.connect(g);
+        g.connect(ac.destination);
+        src.start(now);
+        return;
+      }
       const osc = ac.createOscillator();
       const gain = ac.createGain();
       osc.type = type || 'sine';
@@ -70,9 +84,9 @@
         document.querySelectorAll('[data-sfx-toggle]').forEach(btn => {
           btn.classList.toggle('sfx-on', enabled);
           const lbl = btn.querySelector('.sfx-label');
-          if (lbl) lbl.textContent = enabled ? 'SFX ON' : 'SFX';
+          if (lbl) lbl.textContent = isK8 ? (enabled ? 'sound on' : 'sound') : (enabled ? 'SFX ON' : 'SFX');
         });
-        window.UserK8Toast(enabled ? 'PROCEDURAL AUDIO // ONLINE' : 'PROCEDURAL AUDIO // MUTED');
+        window.UserK8Toast(isK8 ? (enabled ? 'sound on' : 'sound off') : enabled ? 'PROCEDURAL AUDIO // ONLINE' : 'PROCEDURAL AUDIO // MUTED');
         return enabled;
       },
       hover() {
@@ -147,6 +161,13 @@
     { key: 'crew',  idx: '03', label: 'CREW', href: pageUrl(PAGES.crew) }
   ];
 
+  if (isK8) ['home', 'projects', 'about', 'the crew'].forEach((t, i) => { navPages[i].label = t; navPages[i].idx = ''; });
+  window.addEventListener('pageshow', () => {
+    let saved = 'infinity';
+    try { saved = localStorage.getItem('uk8_theme') || saved; } catch (e) { return; }
+    if ((saved === 'k8') !== isK8) location.reload();
+  });
+
   const progressEl = document.createElement('div');
   progressEl.id = 'orbitalScrollProgress';
   document.body.appendChild(progressEl);
@@ -186,10 +207,10 @@
         <button type="button" class="orbital-pill-btn" id="btnTheme" title="Switch to ${isK8 ? 'infinity' : 'k8'} theme" aria-label="Switch to ${isK8 ? 'infinity' : 'k8'} theme">${isK8 ? 'k8' : '<span style="font-size:1.25rem;line-height:1">∞</span>'}</button>
         <button type="button" class="orbital-pill-btn ${AudioEngine.isEnabled() ? 'sfx-on' : ''}" data-sfx-toggle id="btnSfxToggle" title="Toggle Procedural Sci-Fi Audio">
           <span class="sfx-bars"><span></span><span></span><span></span></span>
-          <span class="sfx-label">${AudioEngine.isEnabled() ? 'SFX ON' : 'SFX'}</span>
+          <span class="sfx-label">${isK8 ? (AudioEngine.isEnabled() ? 'sound on' : 'sound') : (AudioEngine.isEnabled() ? 'SFX ON' : 'SFX')}</span>
         </button>
         <button type="button" class="orbital-pill-btn" id="btnCmdPalette" title="Open Orbital Command Palette">
-          <span>CMD</span>
+          <span>${isK8 ? 'index' : 'CMD'}</span>
           <span class="orbital-kbd">${shortcutLabel}</span>
         </button>
         <button type="button" class="orbital-menu-toggle" id="btnMobileMenu" aria-label="Toggle Menu">
@@ -231,6 +252,10 @@
   function tickClock() {
     if (!clockEl) return;
     const now = new Date();
+    if (isK8) {
+      clockEl.textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+      return;
+    }
     const hh = String(now.getUTCHours()).padStart(2, '0');
     const mm = String(now.getUTCMinutes()).padStart(2, '0');
     const ss = String(now.getUTCSeconds()).padStart(2, '0');
@@ -521,4 +546,12 @@
     bindInteractiveSurfaces();
     updateScrollProgress();
   }
+})();
+
+(function () {
+  const me = document.currentScript;
+  if (!me) return;
+  const s = document.createElement('script');
+  s.src = new URL('music.js', me.src).href;
+  document.body.appendChild(s);
 })();
