@@ -288,7 +288,8 @@
       .glass-section { padding: 26px 20px; }
     }
   </style>
-  <link rel="stylesheet" href="../shared/cinematic.css" />
+  <link rel="stylesheet" href="../shared/k8.css" />
+  <script>try { if (localStorage.getItem('uk8_theme') === 'k8') document.documentElement.dataset.theme = 'k8'; } catch (e) {}</script>
 </head>
 <body>
   <canvas id="commsCanvas" aria-hidden="true"></canvas>
@@ -424,7 +425,7 @@
     (() => {
       const c = document.getElementById('commsCanvas');
       const ctx = c.getContext('2d');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.theme === 'k8';
       let w = 0, h = 0;
       function resize() {
         w = c.width = window.innerWidth;

@@ -24,7 +24,7 @@
   }
 
   const canvas = document.getElementById('dots');
-  if (!canvas) return;
+  if (!canvas || document.documentElement.dataset.theme === 'k8') return;
   const ctx = canvas.getContext('2d');
   const ring = document.getElementById('ring');
   const main = document.querySelector('main') || document.body;

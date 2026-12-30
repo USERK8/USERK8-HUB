@@ -12,7 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/core.css" />
   <link rel="stylesheet" href="about.css" />
-  <link rel="stylesheet" href="../shared/cinematic.css" />
+  <link rel="stylesheet" href="../shared/k8.css" />
+  <script>try { if (localStorage.getItem('uk8_theme') === 'k8') document.documentElement.dataset.theme = 'k8'; } catch (e) {}</script>
 </head>
 <body>
   <canvas id="spaceCanvas" aria-hidden="true"></canvas>
@@ -165,14 +166,14 @@
           ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
-        requestAnimationFrame(drawStars);
+        if (!(document.documentElement.dataset.theme === 'k8')) requestAnimationFrame(drawStars);
       }
       drawStars();
     })();
 
     (() => {
       const astro = document.getElementById('astro');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.theme === 'k8';
       const SPEED = 0.024;
       let tx = innerWidth * 0.78, ty = innerHeight * 0.34;
       let x = tx, y = ty, rot = 0, spinBonus = 0, active = false, last = 0, puffCooldown = 0;

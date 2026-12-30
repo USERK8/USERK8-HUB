@@ -10,7 +10,18 @@
   };
   const pageUrl = rel => new URL(rel, SHARED_SCRIPT).href;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let theme = 'infinity';
+  try { if (localStorage.getItem('uk8_theme') === 'k8') theme = 'k8'; } catch (e) {}
+  const isK8 = theme === 'k8';
+  document.documentElement.dataset.theme = theme;
+  if (isK8) {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = pageUrl('k8.css');
+    document.head.appendChild(sheet);
+  }
+
+  const reduceMotion = isK8 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const AudioEngine = (() => {
     let ctx = null;
@@ -172,6 +183,7 @@
         `).join('')}
       </div>
       <div class="orbital-actions">
+        <button type="button" class="orbital-pill-btn" id="btnTheme" title="Switch to ${isK8 ? 'infinity' : 'k8'} theme" aria-label="Switch to ${isK8 ? 'infinity' : 'k8'} theme">${isK8 ? 'k8' : '<span style="font-size:1.25rem;line-height:1">∞</span>'}</button>
         <button type="button" class="orbital-pill-btn ${AudioEngine.isEnabled() ? 'sfx-on' : ''}" data-sfx-toggle id="btnSfxToggle" title="Toggle Procedural Sci-Fi Audio">
           <span class="sfx-bars"><span></span><span></span><span></span></span>
           <span class="sfx-label">${AudioEngine.isEnabled() ? 'SFX ON' : 'SFX'}</span>
@@ -208,6 +220,12 @@
       drawer.classList.toggle('open');
     });
   }
+
+  const themeBtn = document.getElementById('btnTheme');
+  if (themeBtn) themeBtn.addEventListener('click', () => {
+    try { localStorage.setItem('uk8_theme', isK8 ? 'infinity' : 'k8'); } catch (e) {}
+    location.reload();
+  });
 
   const clockEl = document.getElementById('orbitalClock');
   function tickClock() {
